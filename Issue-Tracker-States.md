@@ -78,14 +78,38 @@ Needs Review → Closed
 
 ---
 
-## Custom fields on phase issues
+## Labels on phase and skill update issues
 
-| Field | Type | Description |
-|---|---|---|
-| `mode` | Select | `mob` · `sprint` · `pair` · `solo` |
-| `worktree_path` | Text | Local worktree path for Sprint and Pair phases |
-| `diff_path` | Text | Staged diff path (skill update issues only) |
-| `evaluation_cycle` | Number | Evaluation cycle number (skill update issues only) |
+Linear does not support arbitrary custom properties. SAGE uses two mechanisms instead: labels for the `mode` field, and a structured metadata block in the issue description for `worktree_path`, `diff_path`, and `evaluation_cycle`.
+
+**Mode labels** — applied automatically by the `phase-splitter` skill at kick-off, grouped under the **SAGE Workflow Mode** label group:
+
+| Label | Applied to |
+|---|---|
+| `mode:mob` | Mob phase issues |
+| `mode:sprint` | Sprint phase issues |
+| `mode:pair` | Pair phase issues |
+| `mode:solo` | Solo phase issues |
+
+**Skill update labels** — applied automatically by the `skill-effectiveness-evaluator` agent, grouped under the **SAGE Hone** label group:
+
+| Label | Applied to |
+|---|---|
+| `skill-update` | All skill update proposal issues |
+| `violation` | All systematic violation issues |
+
+**Metadata block** — written by the creating agent to the top of the issue description. Agents and skills read these values via the Linear MCP description field:
+
+```
+---
+sage_metadata:
+  worktree_path: C:\Sage\worktrees\LIN-4821\phase-1\
+  diff_path: .sage/skill-update-staging/LIN-512-diff.md
+  evaluation_cycle: 3
+---
+```
+
+Fields that do not apply to a given issue type are omitted. A Sprint phase issue carries only `worktree_path`. A skill update issue carries `diff_path` and `evaluation_cycle`. Solo phase issues carry no metadata block.
 
 ---
 
